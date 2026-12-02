@@ -1,0 +1,65 @@
+{
+  "description": "Players 0,1,2 use product over j unequal to i of (1000*x_j-thresholds[i][j]). Players 3,4 interpolate the listed integer corner differences in lexicographic order of the four opponent bits (players in ascending order). Payoff difference is action 1 minus action 0.",
+  "threshold_denominator": 1000,
+  "thresholds": [
+    [
+      0,
+      681,
+      427,
+      340,
+      307
+    ],
+    [
+      39,
+      0,
+      713,
+      649,
+      613
+    ],
+    [
+      328,
+      319,
+      0,
+      691,
+      628
+    ]
+  ],
+  "corner_differences": [
+    [
+      611,
+      -20,
+      -8829,
+      255,
+      -1294,
+      58,
+      17977,
+      -478,
+      -424,
+      37,
+      7501,
+      -135,
+      863,
+      -76,
+      -12562,
+      232
+    ],
+    [
+      207,
+      -5044,
+      -419,
+      13198,
+      -227,
+      5552,
+      418,
+      -8920,
+      -40,
+      3126,
+      153,
+      -5593,
+      35,
+      -1763,
+      -118,
+      3344
+    ]
+  ]
+}

@@ -1,0 +1,125 @@
+Mathematical and exposition review
+2 December 2026
+
+First review of the eight-page draft
+
+An independent Codex agent reviewed the 2 December manuscript for
+mathematical correctness and human exposition. The intended reader is a
+mathematician or game theorist familiar with mixed strategies, Jacobians
+and the contraction mapping theorem. The manuscript introduces the cube
+notation, the index convention, and the two distinct roles of a restricted
+game and a full-game best-response test.
+
+Mathematics
+
+The reviewer rederived the incidence identity, the two contradictions
+excluding 143 or more equilibria with at most three mixers, and the
+supporting-line estimate for larger numbers of players. An independent
+enumeration of the 4,096 three-cube sign tables gave the same eight equality
+patterns. Enumerating the ways to choose two missing squares on each of
+the four equal-sign faces also gave at least eight affected faces with the
+other sign pattern. The higher-dimensional upper bounds and the parity
+choice of the third saturated facet were checked, including the possible
+midpoint equality for three players. The review found no mathematical
+correction to any of the three theorems.
+
+The reviewer replayed the five supplied programs, checked the worked
+two-player restrictions, and compared the integer table with its digital
+input. The two independent box verifiers certified 191 distinct regular
+roots and the same index totals. The auxiliary boundary comparison has 154
+boundary equilibria out of 181 strict regular equilibria. The three-facet
+certificate gave 44 fully mixed roots and nine on each specified facet.
+
+Exposition and final file checks
+
+The reader review led to a more precise statement of the facet result in
+the abstract, placing the payoff table and its worked example together,
+and spelling out the difference between attaining an index sum of one
+and exhausting the equilibria of a particular game. The argument about
+separate upper bounds now states explicitly where the number 197 comes
+from. The cyclic-construction comparison evaluates its source formula
+at five players.
+
+The final typeset table was checked against all 80 integer inputs after
+it was rearranged. The eight-page PDF was inspected page by page. Its
+references resolve, the byline and PDF author identify twinheterodox,
+and the build generated no reported warnings. The payoff table and
+worked example share page 2. The contraction proof starts on page 3.
+The independent reviewer confirmed the revised abstract, table, worked
+example and interpretation of the bounds. The last wording change
+names the three fixed players directly when evaluating their payoffs.
+Rebuilding from a clean copy of the source gave the same extracted
+reader text, and all five verification programs passed in that copy.
+
+Second independent audit and revised manuscript, 2 December 2026
+
+The auditor checked all three theorems in the eight-page draft reviewed
+above. An independently written box verifier read the 80 payoffs from
+the printed table, matched them to the integer data, and certified all
+191 boxes. Every fixed player at a certified root passes the strict
+best-response test. A second orientation enumeration found two equality
+patterns with counts (4,3,2) and six with (0,5,2). The audit also checked
+the global argument giving at most 142 equilibria with at most three
+mixers, the higher-dimensional estimate and the three-facet construction.
+
+The mathematical correction concerned the characterization of a fixed
+player's best response. Section 2 now includes indifferent pure players
+in the Nash conditions and imposes strictness in the regularity test.
+The theorem statements and certified counts stand.
+
+The audit identified a comparison that had been lost in the description
+of the search. Exact enumeration gives 145 boundary and 44 interior
+equilibria for the first 189-equilibrium game, against 141 and 44 in the
+cyclic game. The 191 game arose from a different member of that family.
+Section 2.1 makes the distinction and Section 5 returns to the question
+of how many boundary equilibria can coexist with 44 interior ones. The
+additional integer input and a replay command ship in certificate v1.
+The separate example with 154 boundary and 27 interior equilibria also
+passed independent exact elimination.
+
+Section 3.3 now counts squares through an edge with differently colored
+ends to prove the six-square lemma. The constant-row argument explicitly
+derives the number of negative squares a tight face needs and displays
+the incidence contradiction. After the page break, the last paragraph
+starts with the eight missing squares and the display appears with it.
+
+Both independent audit programs were rerun on the relevant final inputs,
+including the payoff table extracted from the revised PDF. All five
+shipped programs also passed from the ZIP extracted from that PDF. The
+page-3 attachment and the attachments-panel entry point to the same file.
+The extracted archive matches the separately supplied version 1 ZIP.
+A clean build from the TeX, check inputs, programs and build script
+reproduced the reader text and the entire archive byte for byte. The
+revised PDF has eight pages and compiled without warnings.
+
+A subsequent wording edit on page 1 identifies the 191 lower bound as the
+result proved by the present construction. Table 1 and its introductory
+paragraph distinguish the 43 certified fully mixed equilibria of this
+example from the cyclic game's 44.
+
+Final audit of the revised eight-page paper, 2 December 2026
+
+The final independent audit confirmed Theorems 1–3 and judged the revised
+paper ready for submission. The auditor certified 191 distinct regular
+equilibria using the printed payoff table and the embedded boxes. The
+exact total for that game remains open. The proof permits at most 142
+equilibria with at most three mixers. Adding 90 and 44 for the other two
+layers gives 276, hence at most 275 by oddness. The auditor also verified
+the higher-dimensional bound and the simultaneous three-facet construction.
+
+For the two comparison games, the auditor checked every candidate before
+applying the fixed players' best-response inequalities. This includes
+testing for a singular active Jacobian and for indifference of any fixed
+player. The search considered all 243 supports and 366 threshold assignments
+per game. It gave the following exact counts.
+
+  Input                   Candidates  Singular  Fixed-player ties  Boundary  Interior  Total
+  payoffs-189.json               321         0                  0       145        44    189
+  payoffs-boundary.json          296         0                  0       154        27    181
+
+The PDF, TeX source, and version 1 certificate matched the fingerprints
+in the final audit. All five bundled programs and the auditor's additional
+checker passed using the inputs extracted from that PDF. To reproduce the
+table from the project root, run
+
+  python3 -B review/check_comparison_totals.py checks

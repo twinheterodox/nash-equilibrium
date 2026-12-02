@@ -1,0 +1,65 @@
+{
+  "description": "Rows 0 through 3 are products over opponents of (10*x_j - b_i), with b = (5,2,3,4). Row 4 is (1-x_0) times the product of (10*x_j-9) for j=1,2,3, plus x_0 times the product of (10*x_j-1). The last two rows below are their integer corner differences in lexicographic opponent order.",
+  "threshold_denominator": 10,
+  "thresholds": [
+    [
+      0,
+      5,
+      5,
+      5,
+      5
+    ],
+    [
+      2,
+      0,
+      2,
+      2,
+      2
+    ],
+    [
+      3,
+      3,
+      0,
+      3,
+      3
+    ]
+  ],
+  "corner_differences": [
+    [
+      256,
+      -384,
+      -384,
+      576,
+      -384,
+      576,
+      576,
+      -864,
+      -384,
+      576,
+      576,
+      -864,
+      576,
+      -864,
+      -864,
+      1296
+    ],
+    [
+      -729,
+      81,
+      81,
+      -9,
+      81,
+      -9,
+      -9,
+      1,
+      -1,
+      9,
+      9,
+      -81,
+      9,
+      -81,
+      -81,
+      729
+    ]
+  ]
+}

@@ -1,0 +1,65 @@
+{
+ "description": "Players 0,1,2 use the product over opponents of (D*x_j-t_ij). Players 3,4 use the listed integer differences in lexicographic opponent-bit order.",
+ "threshold_denominator": 1000,
+ "thresholds": [
+  [
+   0,
+   722,
+   619,
+   163,
+   304
+  ],
+  [
+   29,
+   0,
+   925,
+   442,
+   608
+  ],
+  [
+   190,
+   278,
+   0,
+   721,
+   648
+  ]
+ ],
+ "corner_differences": [
+  [
+   403,
+   -18,
+   -13512,
+   840,
+   -1012,
+   107,
+   23476,
+   -1761,
+   -342,
+   56,
+   13883,
+   -2227,
+   774,
+   -138,
+   -24378,
+   860
+  ],
+  [
+   349,
+   -9304,
+   -495,
+   25462,
+   -147,
+   17532,
+   788,
+   -21395,
+   -149,
+   5489,
+   443,
+   -8545,
+   81,
+   -4482,
+   -217,
+   7919
+  ]
+ ]
+}

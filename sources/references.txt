@@ -1,0 +1,52 @@
+Sources and reading scope for the 2 December 2026 manuscript
+
+I. Besevic, The Exact Maximum Number of Regular Nash Equilibria in 2x2x2x2
+Games is 45. Hexagon, version 1.
+https://hexagonmath.org/2612.00188v1
+Theorem 1.1, Section 2, Lemma 4.2, Proposition 4.3, Remark 4.4 and Section 6
+give the four-player comparison, the local index identity, the three-face
+calculation and its equality patterns, and the preceding five-player interval.
+
+I. Besevic, Disproving the Hertling–Vujić conjecture on maximal mixed Nash
+equilibria. Zenodo record 24729824.
+https://doi.org/10.5281/zenodo.24729824
+Theorems 1.3–1.4, Table 1 and Section 4.2 give the local input and the
+higher-dimensional numerical upper bounds used for comparison.
+
+C. Hertling and M. Vujić, Maximal number of mixed Nash equilibria in generic
+games where each player has two pure strategies. International Journal of
+Game Theory 55 (2026), article 48.
+https://doi.org/10.1007/s00182-026-01020-1
+https://arxiv.org/abs/2412.17890v2
+Sections 3–4 give the product construction, the assignment of thresholds
+and its cyclic order. Theorem 4.2 and Corollary 4.4 give (326+44)/2=185
+at five players. Besevic also notes the arithmetic discrepancy in their
+illustrative table. Both the journal edition and arXiv v2 were consulted.
+
+R. D. McKelvey and A. McLennan, The maximal number of regular totally mixed
+Nash equilibria. Journal of Economic Theory 72 (1997), 411–425.
+https://doi.org/10.1006/jeth.1996.2214
+https://authors.library.caltech.edu/records/w4xpy-8z371
+The published theorem and Sections 3–4 of the authors' Caltech working
+paper give the per-support bound and its product-game realization.
+
+R. Vidūnas, Counting derangements and Nash equilibria. Annals of
+Combinatorics 21 (2017), 131–152.
+https://doi.org/10.1007/s00026-017-0344-2
+https://arxiv.org/abs/1401.5400v4
+The introduction and Section 5 describe the bound obtained by summing
+the fully mixed bounds over all supports.
+
+J. C. Harsanyi, Oddness of the number of equilibrium points: a new proof.
+International Journal of Game Theory 2 (1973), 235–250.
+https://doi.org/10.1007/BF01737572
+The publisher's abstract gives the generic oddness statement.
+
+R. D. McKelvey and A. McLennan, Computation of equilibria in finite games.
+Handbook of Computational Economics 1 (1996), 87–142.
+https://doi.org/10.1016/S1574-0021(96)01004-0
+https://www.cis.upenn.edu/~mkearns/teaching/cgt/mckelvey.pdf
+Section 6.3 in the authors' 30 June 1996 text explains the index-sum
+theorem, the two possible indices at generic equilibria and the index
+of a strict pure equilibrium. The manuscript also gives a direct degree
+argument for the sign convention used in binary games.

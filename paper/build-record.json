@@ -1,0 +1,9 @@
+{
+  "source": "paper/five-player-nash-bounds.tex",
+  "output": "output/pdf/five-player-nash-bounds.pdf",
+  "certificate": "output/supplements/five-player-nash-certificate-v1.zip",
+  "compiler": "pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)",
+  "passes": 2,
+  "pages": 8,
+  "warnings": []
+}

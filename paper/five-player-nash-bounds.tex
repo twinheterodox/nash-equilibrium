@@ -1,0 +1,298 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,float}
+\usepackage[margin=1.08in,top=.87in,bottom=.92in]{geometry}
+\usepackage{xcolor}
+\definecolor{linkblue}{HTML}{174D72}
+\usepackage[colorlinks=true,allcolors=linkblue,pdfencoding=auto,psdextra]{hyperref}
+\usepackage{embedfile}
+\hypersetup{pdftitle={Bounds on Nash equilibria in five-player binary games},pdfauthor={twinheterodox}}
+\newcommand{\certfilename}{five-player-nash-certificate-v1.zip}
+\newsavebox{\certlabel}
+% Keep the label in the page text and place a transparent attachment annotation over it.
+\newcommand{\certlink}{%
+  \sbox{\certlabel}{\textcolor{linkblue}{certificate (version~1)}}%
+  \leavevmode\hbox{%
+    \pdfannot width\wd\certlabel height\ht\certlabel depth\dp\certlabel {%
+      /Subtype /FileAttachment /FS \embedfilegetobject{certificate}{Filespec}
+      /Contents (Save the version 1 certificate ZIP) /AP << /N \certappearance >>}%
+    \usebox{\certlabel}}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\dd}{\Delta}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\1}{\mathbf 1}
+\setlength{\emergencystretch}{1em}
+\setlength{\intextsep}{8pt plus 2pt minus 1pt}
+\setlength{\textfloatsep}{11pt plus 2pt minus 1pt}
+\setlength{\belowcaptionskip}{3pt}
+\widowpenalty=3000
+\clubpenalty=3000
+\title{\Large\bfseries Bounds on Nash equilibria in five-player binary games}
+\author{twinheterodox\\[2pt]\normalsize Prepared with Codex}
+\date{2 December 2026}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+  {\@title\par}\vspace{.55em}
+  {\large\begin{tabular}{c}\@author\end{tabular}\par}\vspace{.35em}
+  {\small\@date\par}
+  \end{center}}
+\makeatother
+\begin{document}
+\embedfile[id=certificate,filespec=\certfilename,mimetype=application/zip,
+  desc={Version 1. Exact game data, equilibrium boxes, and verification programs}]
+  {../output/supplements/\certfilename}
+\immediate\pdfobj stream attr {/Type /XObject /Subtype /Form /BBox [0 0 1 1]} {}
+\edef\certappearance{\the\pdflastobj\space 0 R}
+\maketitle
+\begin{abstract}
+How many Nash equilibria can a generic game have when five players each choose between two actions? We prove that the maximum lies between 191 and 275, improving the previous bounds of 185 and 279. We also sharpen the upper bound for every larger number of binary-action players. For any number of players at least three, a single game can maximize the number of fully mixed equilibria and also attain the maximum with all remaining players mixing on each of three facets of its strategy cube.
+\end{abstract}
+
+\section{The five-player problem}
+Suppose five players each choose between two actions, independently randomizing if they wish. A Nash equilibrium assigns each player a probability of choosing action~1 so that everyone plays a best response to the others. We count all such profiles, including pure ones. Let \(\mu_m\) be the largest number of equilibria of a generic normal-form game with \(m\) binary-action players. Genericity ensures that its equilibria are isolated and regular.
+
+\begin{theorem}\label{thm:main}
+For five players, \(191\leq\mu_5\leq275\). In particular, a nonempty open set of payoff tables has at least 191 regular equilibria.
+\end{theorem}
+
+McKelvey and McLennan \cite{mm} determined how many equilibria can occur when every player mixes. For binary actions their answer is \(d_m\), the number of permutations of \(m\) elements with no fixed point. In particular \(d_3=2,\ d_4=9,\ d_5=44\). The remaining equilibria lie on the boundary of the probability cube. If one player is fixed, a fully mixed equilibrium of the other four counts toward \(\mu_5\) only if the fixed player's action is also a best response. The same payoff table decides these tests on every face.
+
+At four players Besevic attained 36 boundary equilibria and all nine interior equilibria in a single game, giving the exact maximum 45 \cite[Theorem~1.1]{b45}. At five players he gives \(185\leq\mu_5\leq279\) \cite[Theorem~1.4 and Table~1]{b43}. The lower endpoint is \((326+44)/2=185\) from Hertling and Vuji\'c's formula for their cyclic product game \cite[Theorem~4.2 and Corollary~4.4]{hv}.
+
+We construct a game and prove that it has at least 191 regular equilibria (Table~\ref{tab:layers}). We certify 52 with four mixers (seven more than in the cyclic game) and 43 fully mixed (one fewer).
+
+\begin{table}[!htb]
+\centering\small
+\caption{Equilibria of the cyclic game and certified equilibria of the integer game.}\label{tab:layers}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Number of mixers & 0 & 1 & 2 & 3 & 4 & 5 & Total\\
+\midrule
+Cyclic product game & 16&0&40&40&45&44&185\\
+Integer game, certified &16&0&40&40&52&43&191\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the upper bound, we count the equilibria with at most three mixers in the 40 three-dimensional faces. A pure profile can be an equilibrium in a three-player restriction even when one of the two omitted players would deviate. Counting these local pure equilibria, and then asking whether nearly extremal faces can agree on their intersections, gives a total of at most 142 equilibria with at most three mixers. The remaining layers contribute at most \(10\cdot9+44\), and the number of equilibria is odd. Section~\ref{sec:general} gives the incidence bound for arbitrary \(m\geq5\). Section~\ref{sec:sharp} shows why looking only at the interior and a few individual facets leaves room for all of their separate maxima.
+
+\section{An integer game with 191 certified equilibria}\label{sec:witness}
+Number the players \(0,\ldots,m-1\). Write \(x_i\) for the probability of action~1 and \(\dd_i\) for the expected payoff of action~1 minus that of action~0. The function \(\dd_i\) is affine in each opponent's probability separately and independent of \(x_i\). Its corner values determine it by multilinear interpolation. One can realize any such table by paying zero for action~0 and the specified corner payoff for action~1.
+
+Fix a face of the cube, let \(S\) be its free players, and seek a root in its relative interior. Its active equations are \(\dd_i(x)=0\) for \(i\in S\). A fixed player \(i\) must have \(\dd_i(x)\leq0\) at action~0 or \(\dd_i(x)\geq0\) at action~1, with either action optimal at equality. When every fixed player's inequality is strict and the active Jacobian \(J_S=(\partial_j\dd_i)_{i,j\in S}\) is nonsingular, the equilibrium is regular and persists under small changes in the payoffs. For the empty set we take the determinant to be one. A single mixer cannot have a nonsingular active Jacobian because \(\partial_i\dd_i=0\). For an upper bound we can also assume that all face restrictions are generic. Each restriction is a surjective coordinate projection on its active payoff tables, and finitely many dense open genericity conditions can be met while preserving all the original regular equilibria.
+
+\subsection{The payoff table and a worked face}
+We began with the product construction of McKelvey and McLennan \cite[\S4]{mm} and the cyclic choice of thresholds in \cite{hv}. In a product row \(\dd_i=\prod_{j\ne i}(x_j-a_{ij})\), making player \(i\) indifferent fixes one opponent's probability. Keeping three product rows and varying the other two gave a game with 189 equilibria. It retains all 44 possible interior equilibria and has 145 on the boundary, four more than the cyclic game. Perturbing a different game in this family gave Table~\ref{tab:payoffs}, whose equilibria we certify directly.
+
+\begin{table}[H]
+\centering\small
+\setlength{\tabcolsep}{3.2pt}
+\caption{Integer payoff differences. The four opponent bits are in increasing player order. The first bit selects one of the two rows for player \(i\). The remaining three select a column.}\label{tab:payoffs}
+\begin{tabular}{ccrrrrrrrr}
+\toprule
+\(i\) & First bit & \texttt{000}&\texttt{001}&\texttt{010}&\texttt{011}&\texttt{100}&\texttt{101}&\texttt{110}&\texttt{111}\\
+\midrule
+\(0\) & \(0\) & 82087 & -197873 & -458689 & 1000000 & -57291 & 122407 & 272386 & -617793 \\
+ & \(1\) & -32642 & 77023 & 172078 & -387320 & 24118 & -43869 & -105445 & 238927 \\[2pt]
+\(1\) & \(0\) & 23777 & -15235 & -29233 & 21980 & -1731 & 1123 & 2399 & -1866 \\
+ & \(1\) & -813877 & 515372 & 1000000 & -670539 & 56473 & -40405 & -77891 & 49869 \\[2pt]
+\(2\) & \(0\) & 90318 & -49062 & -34704 & 19006 & -234568 & 127420 & 90531 & -48913 \\
+ & \(1\) & -385267 & 209106 & 148301 & -80930 & 1000000 & -543210 & -386166 & 210202 \\[2pt]
+\(3\) & \(0\) & 13287 & -1396 & -420326 & 27564 & -31714 & 2836 & 1000000 & -32498 \\
+ & \(1\) & -11607 & 1649 & 452218 & -54820 & 24315 & -3997 & -727137 & 22884 \\[2pt]
+\(4\) & \(0\) & 16829 & -501768 & -26013 & 948645 & -14886 & 953685 & 45351 & -1000000 \\
+ & \(1\) & -1410 & 318733 & 16832 & -384996 & 4751 & -262067 & -13897 & 389163 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For example, fix players \(2,3,4\) at action~0. The two active equations reduce to
+\[
+  82087-114729x_1=0,\qquad 23777-837654x_0=0 .
+\]
+Thus \(x_0=23777/837654\) and \(x_1=82087/114729\). Evaluating the payoff differences for players 2, 3 and 4 gives \(\dd_2<-120900,\ \dd_3<-17970,\ \dd_4<-5600\). Both active slopes are nonzero, so this square contributes a regular equilibrium. If we change the fixed actions to \((0,0,1)\), the two active equations still have an interior root, but there \(\dd_4<0\). Player~4 would leave action~1. This second square illustrates exactly what a count of roots on restricted faces can overestimate.
+
+\subsection{Certifying the higher-dimensional roots}\label{sec:boxes}
+For each candidate with at least one mixer, the attached \certlink{} supplies a dyadic center \(c\) on its face and a common radius \(r=2^{-48}\) in the maximum norm. The center coordinates have denominator \(2^{96}\). We give the test explicitly so that completeness of a numerical root search plays no role in the lower bound.
+
+On one box \(Q=\{x:\|x-c\|_\infty\leq r\}\), write \(f=(\dd_i)_{i\in S}\) in the free coordinates and \(B=Df(c)^{-1}\). The map \(H(x)=x-Bf(x)\) has the same fixed points as the zeros of \(f\). It is enough to verify
+\begin{equation}
+ \sup_{x\in Q}\|I-BDf(x)\|_\infty\leq q<1,\qquad
+ \|Bf(c)\|_\infty+qr<r .                                      \label{eq:box}
+\end{equation}
+The first inequality makes \(H\) a contraction. The second maps the box into itself. The unique root in the box has invertible derivative since \(BDf(x)\) is within norm one of \(I\).
+
+All bounds in \eqref{eq:box} can be obtained from the integer table. Let \(L_i\) be the sum, over ordered pairs of distinct free coordinates, of the largest absolute corner value of the corresponding second derivative of \(\dd_i\) on the face. Multilinear interpolation bounds each derivative by its corner maximum, and repeated derivatives vanish. The mean value inequality, applied along the segment from \(c\) to \(x\), gives
+\[
+ q=r\max_{u\in S}\sum_{i\in S}|B_{ui}|L_i .
+\]
+For each fixed player the analogous sum of first-derivative maxima times \(r\) bounds the change of \(\dd_i\) from its center value. We check that its strict best-response margin exceeds this bound. At a vertex only the signs are needed.
+
+The rational-arithmetic tests succeed for every box. Each lies in its stated relative interior, and the centers of any two boxes on the same face differ by more than \(2r\) in some coordinate. This gives the second row of Table~\ref{tab:layers}. The supplement supplies the integer game, all 191 centers and two independently written verifiers. The second verifier uses the exact Taylor expansion at each center. The lower bound in Theorem~\ref{thm:main} follows by simultaneous persistence of the 191 roots and density of generic games. Their indices sum to \(+1\), a total consistent with additional pairs of opposite index outside the boxes.
+
+\section{An upper bound from overlapping three-player games}\label{sec:upper}
+Let \(n_j\) count full-game equilibria with exactly \(j\) mixers and put \(L=n_0+n_2+n_3\). We first derive \(L\leq144\) by recording every locally pure equilibrium. To gain the final two units we examine the local patterns that a value of 143 or 144 would require.
+
+\subsection{What one three-dimensional face can contain}
+For a three-face \(F\), let \(c_j\) be its \emph{restricted} \(j\)-mixer count and set \(h_F=c_0\). Write \(q_j(F)\), for \(j=2,3\), for the number on \(F\) that are equilibria of the full game. Thus \(q_j(F)\leq c_j\). We use the index convention \(\ind(x)=\sgn\det(-J_S(x))\). The index sum in every generic finite game is one, so its equilibrium count is odd \cite{harsanyi,computation}. In binary coordinates this sign can also be read from the map
+\[
+ x\longmapsto x-P(x+\dd(x)),
+\]
+where \(P\) clips each coordinate to \([0,1]\). Its zeros are the equilibria. Near a regular zero its pure-coordinate rows are those of the identity and its mixing block is \(-J_S\). On the boundary of a larger cube its degree is one by deforming \(P(x+\dd(x))\) to a constant in \([0,1]^m\). This gives the stated sum by local degrees, including index \(+1\) at a pure equilibrium.
+
+Besevic's three-player calculation \cite[Theorems~1.3--1.4]{b43}\cite[Lemma~4.2, Proposition~4.3 and Remark~4.4]{b45} gives
+\begin{equation}
+ h_F+2c_2+4c_3\leq18,\qquad c_3\leq2.                       \label{eq:besevic}
+\end{equation}
+Two interior roots of a generic three-player game have opposite indices. One way to see the cancellation is to fix the first probability \(t\). The second and third players' equations are linear in the third and second probabilities, respectively. Substituting their solutions into the first equation and clearing the two denominators yields a polynomial \(p(t)\) of degree at most two. At a root, \(\det(-J_S)=p'(t)\) with the normalization of \cite[Lemma~4.2]{b45}. Its two simple roots have derivatives of opposite signs. The genericity assumptions above allow nonzero elimination denominators and distinct first coordinates.
+
+We need the equality patterns in \eqref{eq:besevic}. Record each player's preferred-action sign (\(+1\) for action~1) at the four pure profiles of the other two players. Among the \(2^{12}\) sign tables only eight permit \(h_F+2c_2+4c_3=18\) with \(c_3=2\). Each row is the parity sign \((-1)^{u+v}\) of the two opponent bits, multiplied by a row constant in \(\{+1,-1\}\). If all three constants agree, the tight counts \((h_F,c_2,c_3)\) are \((4,3,2)\) (type A). A two-to-one split gives \((0,5,2)\) (type B).
+
+The small enumeration can be reproduced from the sign data. Count pure equilibria directly. On each of the six squares, both active rows must change sign in the other variable, and at least one of the four corner signs of the fixed player must favor its fixed action. Each square passing these tests supplies at most one equilibrium, with index minus the sign of the product of its two active slopes. Range over all numbers of positive and negative squares up to their respective counts. Retain only totals consistent with index sum one and with an interior count and index sum in \(\{(0,0),(1,1),(1,-1),(2,0)\}\). This is Besevic's finite test. The supplement's \texttt{verify\_cube\_patterns.py} independently recovers the eight tables for the weight \(h_F+2c_2+6c_3=22\), the equality needed below.
+
+\subsection{Counting all locally pure equilibria}
+Orient every edge of the five-cube toward the action preferred by its changing player, and let \(d_v\) be the indegree of a vertex \(v\). For a concrete example, a vertex with three incoming edges fails two full-game tests but is pure in the three-face spanned by precisely those three directions. In general it is pure in exactly \(\binom{d_v}{3}\) restrictions. A vertex is globally pure precisely when \(d_v=5\). Consequently
+\begin{equation}
+ T:=\sum_F h_F=\sum_v\binom{d_v}{3},\qquad
+ \sum_v d_v=80 .                                               \label{eq:incidence}
+\end{equation}
+The second equality counts the 80 edges once each. Every square is in three three-faces, while a point with three mixers is in just one. Adding \(2c_3\leq4\) to \eqref{eq:besevic}, then summing the resulting inequality on all 40 three-faces, gives
+\[
+ T+6n_2+6n_3\leq880 .
+\]
+For \(0\leq d\leq5\), \(\binom d3-6\1_{d=5}\geq d-2\). Summing this inequality over the 32 vertices gives \(T-6n_0\geq16\), hence \(6L\leq864\).
+
+\subsection{Why 143 cannot occur}
+Keep track of the differences in the two inequalities we just summed. Define
+\[
+ s_F=22-h_F-2q_2(F)-6q_3(F),\qquad
+ e(d)=\binom d3-6\1_{d=5}-(d-2).
+\]
+They are nonnegative integers. The values of \(e(d)\), in order from \(0\) through \(5\), are \(2,1,0,0,2,1\). Equation~\eqref{eq:incidence} gives the exact identity
+\begin{equation}
+ \sum_F s_F+\sum_v e(d_v)=6(144-L).                           \label{eq:defect}
+\end{equation}
+If \(L\geq143\), the right side is at most six. A face with \(s_F=0\) must attain equality in \eqref{eq:besevic}, have two interior roots, and retain all its restricted two- and three-mixer equilibria in the full game.
+
+We will also need \(h_F=1\) whenever \(s_F=1\). Indeed, \(q_3\leq1\) would give \(h_F+2q_2+6q_3\leq18+2=20\), so \(q_3=2\) and \(h_F+2q_2=9\). A three-cube has at most four pure equilibria, since each of four parallel edges has at most one sink among its endpoints. Thus \(h_F=1\) or \(3\). In the latter case \(q_2=3\), and \eqref{eq:besevic} forces \(c_2=3\) as well. The restricted game would then have \(3+3+2=8\) equilibria, contradicting oddness.
+
+\paragraph{If some row departs from parity.}
+For player \(i\), multiply its preferred-action sign at each pure opponent profile by the parity sign of those four opponent bits. Call the resulting Boolean sign function \(g_i\). On any three-face with \(s_F=0\), the equality classification says that \(g_i\) is constant on the corresponding opponent square for each active \(i\). A nonconstant \(g_i\) therefore forces positive \(s_F\) on many faces.
+
+In fact a nonconstant two-coloring of the four-cube has at least six squares containing both colors. First, in a nonconstant three-cube, choose an edge whose endpoints have different colors. Split perpendicular to that edge into two opposite squares. The two squares through the edge cross the split and contain both colors. A nonconstant half supplies a third square. If both halves are constant, their colors differ and all four crossing squares qualify. Now split the four-cube across an edge with differently colored ends. Three squares through that edge contain both colors. A nonconstant three-dimensional half supplies three more wholly inside it. If both halves are constant, all twelve crossing squares contain both colors.
+
+Apply this fact to a nonconstant \(g_i\). Freeing player \(i\) on the six opponent squares produces six distinct three-faces. By \eqref{eq:defect} each has \(s_F=1\), all other faces have \(s_F=0\), and every \(e(d_v)\) vanishes. The indegrees are consequently two or three. Their sum is 80, so exactly 16 vertices have indegree three and \(T=16\). On the other hand, each of the six exceptional faces has \(h_F=1\), and every other face has \(h_F=0\) or 4. This gives \(T\equiv 6\pmod4\), a contradiction.
+
+\paragraph{If every row has parity signs.}
+Write \(g_i=\lambda_i\), a constant. At a pure vertex whether player \(i\)'s edge points inward depends only on \(\lambda_i\) and the parity of the whole vertex. If \(a\) of the five constants are positive, 16 vertices have indegree \(a\) and 16 have indegree \(5-a\). For a split \(0+5\) or \(1+4\), the vertex sum in \eqref{eq:defect} is already 48. It remains to treat a \(2+3\) split.
+
+Let \(S\) consist of the three players with the same constant. There are four disjoint three-faces with these three players free. Each has four pure equilibria and six candidate squares. On a square where \(i,j\) mix the two active slopes have sign product \(\lambda_i\lambda_j\), as is seen by flipping the corresponding opponent bit. Thus each contributing square has index \(-1\). If \(r\) squares contribute in the restricted game and \(\iota\) is its interior index sum, then \(4-r+\iota=1\). Two interior indices cancel, so \(\iota\leq1\) and \(r\leq4\). At least two squares on each face lack a two-mixer equilibrium in the restricted game and hence in the full game. Choose eight such squares across the four faces.
+
+Each missing square lies in two more three-faces, formed by freeing either player outside \(S\). Each has a two-to-one split of constants. Its only two negative-index candidate squares are those where the equal-constant players mix. A face with \(s_F=0\) retains five squares. If \(p\) and \(n\) count its positive and negative squares, then \(p+n=5\). There are no pure equilibria and the two interior indices cancel, so \(p-n=1\). Thus \(n=2\), and both negative squares must be retained.
+
+Each of the eight missing squares therefore forces positive defect on both adjacent mixed-sign faces. Let \(D\) count the distinct faces they reach. Each contains at most two of the eight squares, so counting incidences gives
+\[
+  16=8\cdot2\leq 2D,\qquad D\geq8>6 .
+\]
+This exceeds the six faces of positive defect allowed by \eqref{eq:defect} when \(L\geq143\).
+
+This proves \(L\leq142\). Each of the ten four-dimensional facets contributes at most \(d_4=9\) four-mixer equilibria, and there are at most \(d_5=44\) fully mixed equilibria. The resulting upper bound \(142+90+44=276\) drops to 275 by oddness. This proves Theorem~\ref{thm:main}.
+
+\section{The incidence bound for more players}\label{sec:general}
+The first incidence count extends to every \(m\geq5\). There are \(F_m=2^{m-3}\binom m3\) three-faces. A square belongs to \(m-2\) of them, so we give each three-mixer weight \(m-2\) to count the two layers on equal terms. To state the resulting bound, put \(k=\lfloor m/2\rfloor\) and
+\[
+ a_m=\binom{k}{3}+(m/2-k)\binom{k}{2}.
+\]
+Here and below a binomial coefficient is zero when its lower index exceeds its nonnegative upper index.
+
+\begin{theorem}\label{thm:general}
+For \(m\geq5\), \(n_0+n_2+n_3\leq U_m\), where
+\[
+ U_m=\frac{(2m+1)F_m-2^{m-1}a_m}{m-2}.
+\]
+Consequently \(\mu_m\) is at most the greatest odd integer no larger than
+\[
+ U_m+\sum_{j=4}^m 2^{m-j}\binom mj d_j .
+\]
+\end{theorem}
+
+\begin{proof}
+By \eqref{eq:besevic} and \(c_3\leq2\), each three-face satisfies
+\(
+ h_F/2+c_2+(m-2)c_3\leq 9+2(m-4)=2m+1.
+\)
+As in \eqref{eq:incidence}, \(T=\sum_v\binom{d_v}{3}\). Summing the face inequalities gives
+\[
+ n_0+n_2+n_3\leq\frac{(2m+1)F_m}{m-2}
+             -\frac{T-2(m-2)n_0}{2(m-2)}.
+\]
+The first term is the bound from Besevic's three-face count \cite[Theorem~1.4]{b43}. To bound the subtracted term, we use that the average indegree is \(m/2\).
+The discrete differences of \(\binom d3\) are \(\binom d2\) and increase with \(d\). Hence the line
+\(
+ \ell(d)=\binom k3+(d-k)\binom k2
+\)
+through its values at \(k,k+1\) is a lower bound at every integer \(d\). At \(d=m\) we must also subtract \(2(m-2)\) for a globally pure vertex. Write \(t=m-k\). The excess there is
+\[
+ \binom m3-\ell(m)=k\binom t2+\binom t3
+ \ \geq kt\ \geq 2(k+t-2),
+\]
+since \(t\geq3\) and \(k\geq2\). Thus \(\binom d3-2(m-2)\1_{d=m}\geq\ell(d)\) everywhere. Summing the line gives \(T-2(m-2)n_0\geq 2^m\ell(m/2)=2^m a_m\). Finally there are \(2^{m-j}\binom mj\) faces with \(j\) free coordinates, and each has at most \(d_j\) fully mixed roots in its restriction \cite{mm,vidunas}. Oddness gives the stated rounding.
+\end{proof}
+
+For \(m=6,7,8\), the preceding upper bounds \(1853,13459,109045\) in \cite[Table~1]{b43} become \(1845,13427,108961\), respectively. At \(m=5\) this argument alone gives 277. The improvement to 275 uses the compatibility of nearly tight three-faces proved in Section~\ref{sec:upper}.
+
+\section{Simultaneous maxima on three facets}\label{sec:sharp}
+The 189-equilibrium game in Section~\ref{sec:witness} raises a question. How many boundary equilibria can coexist with all 44 interior equilibria? A separate integer game in the supplement has boundary counts \(16,0,40,41,57\) up to four mixers and 27 interior roots. Thus the maximum boundary count is at least 154. Adding separate upper bounds for the boundary and interior must give at least \(154+44=198\) before odd rounding, leaving room for 197. The following construction tests what can occur on a few specified facets while the interior remains maximal.
+
+\begin{theorem}\label{thm:three}
+For every \(m\geq3\), an open set of binary-action games attains \(d_m\) regular equilibria in the interior and \(d_{m-1}\) in the relative interior of each of three facets. Two facets are opposite, and the third intersects both. All four counts attain their respective maxima.
+\end{theorem}
+
+Here a facet fixes one player's action and leaves every other player free. The construction starts with the factored payoff rows used in \cite[\S4]{mm} and \cite[\S3]{hv}. One zero factor per mixing player assigns that player's threshold to an opponent. We replace a single row so its threshold moves when a designated player switches between pure actions. This makes both endpoints attractive to that player, each at its own set of opponent equilibria.
+
+For five players take the thresholds \(1/2,1/5,3/10,2/5\) for players \(0,1,2,3\), respectively, and use their product rows. Player~4 receives the payoff difference
+\[
+ (1-x_0)\prod_{j=1}^{3}(x_j-9/10)+x_0\prod_{j=1}^{3}(x_j-1/10).
+\]
+On either facet with \(x_0\) fixed, three of the other players' probabilities are assigned \(1/5,3/10,2/5\). The fourth is assigned \(9/10\) at one endpoint and \(1/10\) at the other. Crossing \(1/2\) reverses the sign of player~0's product, precisely what its two pure actions require. This observation accounts for all nine equilibria on each endpoint facet. The proof below also gives nine on \(x_4=0\) and all 44 in the interior.
+
+\begin{proof}[Proof of Theorem~\ref{thm:three}]
+Write \(q=m-1,\ k=m-2\), and \(\sigma=(-1)^{m-1}\). Fix \(0<a<1/2\), let \(b_0=1/2\), and choose distinct \(b_1,\ldots,b_k\in(a,1/2)\). For \(1\leq i\leq k\) take \(\dd_i=\prod_{j\ne i}(x_j-b_i)\). Multiply the same product for \(i=0\) by \(\sigma\). For the last player set
+\[
+ \dd_q=(1-x_0)\prod_{l=1}^{k}\bigl(x_l-(1-a)\bigr)
+                   +\sigma x_0\prod_{l=1}^{k}(x_l-a).
+\]
+The numbers \(a\) and \(1-a\) are equally far from \(1/2\). Thus \(1-a-u\geq u-a>0\) at every fixed threshold \(u=b_i\).
+
+For an interior root choose a derangement \(\pi\) of the \(m\) players. Put \(x_{\pi(i)}=b_i\) for \(i<q\), leaving one coordinate \(j=\pi(q)\ne q\) free. If \(j=0\), write
+\(
+ A=\prod_{l=1}^{k}(1-a-x_l),\quad B=\prod_{l=1}^{k}(x_l-a).
+\)
+Then \(A\geq B>0\), and the last equation reduces to \((1-x_0)A-x_0B=0\). Its simple root \(x_0=A/(A+B)\) lies in \([1/2,1)\). Equality at \(1/2\) is harmless, since the row with threshold \(b_0\) is independent of \(x_0\).
+
+If \(1\leq j\leq k\), omit \(j\) from both products \(A,B\). Now \(x_0=b_i<1/2\) for some \(i\geq1\), since row zero cannot assign its own coordinate. Dividing the last equation by \(\sigma\) gives
+\[
+ (1-x_0)A\bigl(x_j-(1-a)\bigr)+x_0B(x_j-a)=0.
+\]
+Its root is the weighted average of \(1-a\) and \(a\) with weights \((1-x_0)A>x_0B>0\). It lies strictly between \(1/2\) and \(1-a\). In both cases the free coordinate avoids every threshold of a product row that uses that coordinate. Thus each product row has exactly one zero factor, its derivative has a single nonzero entry in the assigned column, and the last row has a nonzero derivative in the remaining column. The Jacobian is nonsingular. The zero factors identify \(\pi\), so we have \(d_m\) distinct roots.
+
+On \(x_0=0\) or \(1\), the opponent rows are all products. Their \(d_{m-1}\) derangements assign \(b_1,\ldots,b_k\) and one additional threshold, respectively \(1-a\) or \(a\). The \(k\) factors from the \(b_i\) are negative in \(\dd_0\). The remaining factor and the multiplier \(\sigma\) give strict negative sign at \(x_0=0\) and strict positive sign at \(x_0=1\). On each facet fixing \(x_q\), the opponents' product roots permute \(b_0,\ldots,b_k\), again with \(x_0<1/2\). At such a root the full products satisfy \((1-x_0)A>x_0B\). Hence \(\dd_q\) has sign \((-1)^k\), and all these roots survive on \(x_q=0\) for odd \(m\) or \(x_q=1\) for even \(m\). The active Jacobians on the three facets again have a single nonzero entry per row in distinct columns. Strict inequalities and nonsingularity give persistence. The bounds \(d_m\) and \(d_{m-1}\) follow from \cite{mm}.
+\end{proof}
+
+\paragraph{Verification and supplementary material.}
+The ZIP attached in Section~\ref{sec:boxes} is also available from the PDF attachments panel. Its \texttt{checks/README.txt} gives the commands. Two independent rational-arithmetic programs, \texttt{verify\_boxes.py} and \texttt{verify\_boxes\_taylor.py}, certify the 191 boxes. The program \texttt{verify\_cube\_patterns.py} checks the finite classification in Section~\ref{sec:upper}. For the 189-equilibrium and 154-boundary examples, \texttt{verify\_two\_rows.py} enumerates regular roots by exact linear and quadratic elimination. For Theorem~\ref{thm:three} at five players, \texttt{verify\_three\_facets.py} checks 71 rational profiles. An independent Codex review of the 2 December 2026 draft covered the mathematics and exposition. A second audit of that draft verified all three theorems, including the 191 boxes against the printed payoff table and the eight equality patterns in the three-cube.
+
+\begin{thebibliography}{9}
+\bibitem{b43} I. Besevic, \emph{Disproving the Hertling--Vuji\'c conjecture on maximal mixed Nash equilibria: \(43\leq\mu(4;2,2,2,2)\leq45\) and universal upper bounds for all \(m\geq4\)}, Zenodo (2026). \href{https://doi.org/10.5281/zenodo.24729824}{doi:10.5281/zenodo.24729824}.
+\bibitem{b45} I. Besevic, \emph{The exact maximum number of regular Nash equilibria in \(2\times2\times2\times2\) games is 45}, Hexagon 2612.00188v1 (2026). \href{https://hexagonmath.org/2612.00188v1}{Versioned preprint}.
+\bibitem{harsanyi} J. C. Harsanyi, \emph{Oddness of the number of equilibrium points: a new proof}, International Journal of Game Theory \textbf{2} (1973), 235--250. \href{https://doi.org/10.1007/BF01737572}{doi:10.1007/BF01737572}.
+\bibitem{hv} C. Hertling and M. Vuji\'c, \emph{Maximal number of mixed Nash equilibria in generic games where each player has two pure strategies}, International Journal of Game Theory \textbf{55} (2026), article 48. \href{https://doi.org/10.1007/s00182-026-01020-1}{doi:10.1007/s00182-026-01020-1}.
+\bibitem{computation} R. D. McKelvey and A. McLennan, \emph{Computation of equilibria in finite games}, Handbook of Computational Economics, vol.~1 (1996), 87--142. \href{https://doi.org/10.1016/S1574-0021(96)01004-0}{doi:10.1016/S1574-0021(96)01004-0}.
+\bibitem{mm} R. D. McKelvey and A. McLennan, \emph{The maximal number of regular totally mixed Nash equilibria}, Journal of Economic Theory \textbf{72} (1997), 411--425. \href{https://doi.org/10.1006/jeth.1996.2214}{doi:10.1006/jeth.1996.2214}.
+\bibitem{vidunas} R. Vid\=unas, \emph{Counting derangements and Nash equilibria}, Annals of Combinatorics \textbf{21} (2017), 131--152. \href{https://doi.org/10.1007/s00026-017-0344-2}{doi:10.1007/s00026-017-0344-2}.
+\end{thebibliography}
+\end{document}
